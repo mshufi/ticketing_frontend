@@ -6,8 +6,6 @@ const DashboardView = () => {
   const localData = localStorage.getItem("localData");
   const itemData = JSON.parse(localData);
   const navigate = useNavigate();
-  const [columns, setColumns] = useState([]);
-  const [records, setRecords] = useState([]);
 
   useEffect(()=>{
       if(localStorage.length === 0){
@@ -50,26 +48,6 @@ const DashboardView = () => {
         </div>
       </nav>
       </div>
-      <table>
-        <thead>
-          <tr>
-            {columns.map((c,i)=>(
-              <th key={i}>{c}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {
-            records.map((d,i)=>(
-              <tr key={i}>
-                <td>{d.name}</td>
-                <td>{d.type}</td>
-                <td>{d.price}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
     </div>
   )
 }
