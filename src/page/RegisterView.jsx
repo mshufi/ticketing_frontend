@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 
@@ -10,6 +10,18 @@ const RegisterView = () => {
   const [errors, setError] = useState("");
   const navigate = useNavigate();
   
+    const cekLocalData = localStorage.getItem("localData");
+    const cekItemData = JSON.parse(cekLocalData);
+
+    useEffect(()=>{
+        if(localStorage.length != 0){
+            const token = cekItemData.token;
+            if(token){
+                navigate('/dashboard');
+            }
+        }
+    });
+
   const registerHandler = async (e) =>{
     e.preventDefault();
     if(password != cpassword){
@@ -20,7 +32,6 @@ const RegisterView = () => {
         .then(()=>{
             navigate('/');
         }).catch((error)=>{
-            //console.log(error.response.data.message)
             setError(error.response.data.message);
         })
     }
